@@ -177,6 +177,7 @@ commands:
     usage: /<command> <enchantmentname> [level]
     aliases: [eenchant,enchantment,eenchantment]
   enderchest:
+    permission: essentials.enderchest
     description: Lets you see inside an enderchest.
     usage: /<command> [player]
     aliases: [echest,eechest,eenderchest,endersee,eendersee,ec,eec]
@@ -794,10 +795,13 @@ permissions:
   essentials.enchantments.<enchantment>:
     description: Allows the bearer to use a specific enchantment with the /enchant command
   essentials.enderchest:
+    default: false
     description: Allows access to the /enderchest command
   essentials.enderchest.modify:
+    default: op
     description: Allows the bearer to modify other players enderchests
   essentials.enderchest.others:
+    default: op
     description: Allows access to the /enderchest command for other players
   essentials.essentials:
     description: Allows access to the /essentials command

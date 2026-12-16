@@ -1,8 +1,10 @@
 # EcoCore
 
-**Paper** · Java 21 · v1.1.0 · [nob_boy](https://github.com/nobboym)
+**Minecraft Paper plugin** · Java 21 · v1.1.0 · [nob_boy](https://github.com/nobboym)
 
-Manage balances, homes, travel and transaction history on a survival server. EcoCore extends the EssentialsX core with rank settings, payment summaries, home history and in-game administration.
+[Download the latest JAR](https://github.com/nobboym/EcoCore/releases/latest) · [Commands, permissions and API](REFERENCE.md) · [All plugins](https://github.com/nobboym)
+
+**Server economy, player homes and random teleportation.** Manage balances, homes, travel and transaction history on a survival server. EcoCore extends the EssentialsX core with rank settings, payment summaries, home history and in-game administration.
 
 ## Using EcoCore
 
@@ -10,13 +12,13 @@ Try `/wallet`, `/pay <player> 1k` and `/payhistory`. Use `/sethome <name>`, `/ho
 
 Use `/ecocore wiki` for the in-game reference. Open `/ecocore editor` to change settings or run `/ecocore reload` after editing files. `/ecoplaceholders` lists the available placeholders.
 
+Remote Ender Chest commands such as `/ec` require `essentials.enderchest`. See the [permission reference](REFERENCE.md#permissions) for staff inspection and editing.
+
 ## Configuration
 
 Set ranks, history, teleport rules and messages in the source files below. The build combines the EcoCore settings and messages into `ecocore.yml`. Configure rank names for your own server.
 
 [config.yml](src/main/resources/config.yml) · [messages.yml](src/main/resources/messages.yml)
-
-See the [command and permission definitions](src/main/resources/plugin.yml) for the full list of registered commands and defaults.
 
 ## Upstream and license
 

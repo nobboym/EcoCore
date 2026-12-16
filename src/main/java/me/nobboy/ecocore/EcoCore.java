@@ -523,6 +523,19 @@ public abstract class EcoCore extends Essentials implements Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
         String name = cmd.getName();
+        if ("enderchest".equalsIgnoreCase(name) && sender instanceof Player player) {
+            if (!player.hasPermission("essentials.enderchest")) {
+                player.sendMessage(ChatColor.RED + "You cannot open an Ender Chest remotely.");
+                return true;
+            }
+            if (args.length > 0
+                    && !args[0].equalsIgnoreCase(player.getName())
+                    && !player.hasPermission("essentials.enderchest.others")) {
+                player.sendMessage(
+                        ChatColor.RED + "You cannot inspect other players' Ender Chests.");
+                return true;
+            }
+        }
         if (!EXTRA.contains(name) && !PlayerCommands.NAMES.contains(name))
             return super.onCommand(sender, cmd, label, args);
         try {
@@ -578,6 +591,10 @@ public abstract class EcoCore extends Essentials implements Listener {
     @Override
     public List<String> onTabComplete(
             CommandSender sender, Command cmd, String label, String[] args) {
+        if ("enderchest".equalsIgnoreCase(cmd.getName())
+                && sender instanceof Player
+                && (!sender.hasPermission("essentials.enderchest")
+                        || !sender.hasPermission("essentials.enderchest.others"))) return List.of();
         if (!EXTRA.contains(cmd.getName()) && !PlayerCommands.NAMES.contains(cmd.getName()))
             return super.onTabComplete(sender, cmd, label, args);
         if (args.length == 0) return List.of();
