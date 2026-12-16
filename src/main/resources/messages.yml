@@ -1,0 +1,18 @@
+# Message prefix. Supports & formatting and PlaceholderAPI.
+prefix: '&2&lSMP &8» &r'
+# Sent if another random trip is already running.
+busy: '&eYou already have a teleport in progress.'
+# Remaining cooldown in seconds, given by {time}.
+wait: '&eWait {time}s before trying again.'
+# Time in seconds until the search starts.
+warmup: '&7Teleporting in {time}s.'
+# Shown for movement, damage or a failed teleport.
+interrupted: '&cTeleport cancelled.'
+# Shown if no safe landing is available.
+unsafe: '&cNo safe landing was found. Your position is unchanged.'
+# {dimensions} is the list the requesting player may use.
+dimension: '&7Available dimensions &f{dimensions}'
+# {dimension} is the selected alias.
+searching: '&7Looking for a safe location in {dimension}...'
+# {destination} is the alias reached after a successful trip.
+arrived: '&aTeleported to {destination}.'

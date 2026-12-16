@@ -1,0 +1,88 @@
+# EcoCore on Paper 1.21.11. /ecocore reload reads this file.
+# /rtp adds dimension travel. The upstream /tpr command has its own tpr.yml.
+# Assign your own rules with /ecocore rank <group> <homes> <cooldown-seconds>.
+# Remove one with /ecocore unrank <group>. No rank override is supplied.
+# Each group takes a homes integer (1 to 1000) and cooldown-seconds (0 to 86400).
+# Without a matching rule the existing Essentials home limits apply.
+ranks: {}
+placeholders:
+  # Update values for asynchronous scoreboards every 5 to 200 ticks. 20 ticks is normally one second.
+  refresh-ticks: 20
+  # Decimal places for balance_fixed, from 0 to 8. The plain balance always keeps its full precision.
+  fixed-decimals: 2
+  # Maximum decimals for balance_short, from 0 to 4. The compact display uses K, M, B, T and Q.
+  compact-decimals: 2
+history:
+  # Number of activity rows to show per page, 1 to 15.
+  page-size: 7
+  # Maximum rows retained in the shared history across all players, 100 to 1000000.
+  max-rows: 10000
+  # Record completed player payments. Disabling logging does not erase older rows.
+  payments: true
+  # Record administrator economy adjustments from the core /eco command.
+  adjustments: true
+  # Record creates, changes, deletions and successful home trips without coordinates.
+  homes: true
+teleport:
+  # Seconds to wait before beginning a random trip, 0 to 120.
+  warmup: 2
+  # Minimum delay in seconds between successful trips, 0 to 86400.
+  cooldown: 5
+  # Stop a pending trip if the player changes position.
+  cancel-on-move: true
+  # Stop a pending trip when the player takes damage.
+  cancel-on-damage: true
+  # Seconds allowed for chunk loading and a safe landing search, 2 to 120.
+  timeout: 20
+rtp:
+  # Enabled dimension alias to use when the player omits an argument, or current.
+  default-dimension: overworld
+  # Additional minimum time between random trips, 0 to 86400 seconds.
+  cooldown: 60
+  # Maximum number of candidate locations per trip, 1 to 100.
+  attempts: 12
+  # Allow new chunks to generate. Disable to stay in existing terrain.
+  generate-chunks: true
+  # Define each /rtp alias here. Radii are distances in blocks from world spawn.
+  dimensions:
+    # First destination for /rtp with the default settings.
+    overworld:
+      # Loaded Paper world name for /rtp overworld.
+      world: world
+      # Show this destination and accept travel requests.
+      enabled: true
+      # If true, require ecocore.rtp.overworld in addition to ecocore.rtp.
+      restricted: false
+      # Inner radius in blocks, 0 to max-radius.
+      min-radius: 100
+      # Outer radius in blocks, at least 1 and at most 1000000.
+      max-radius: 2000
+    # Destination for /rtp nether. The search stays below the roof.
+    nether:
+      # Loaded Nether world name.
+      world: world_nether
+      # Allow this destination in commands and tab completion.
+      enabled: true
+      # If true, require ecocore.rtp.nether.
+      restricted: false
+      # Inner search radius in blocks.
+      min-radius: 50
+      # Outer search radius in blocks.
+      max-radius: 800
+    # Destination for /rtp end. Avoid the void around the main island.
+    end:
+      # Loaded End world name.
+      world: world_the_end
+      # Allow this destination in commands and tab completion.
+      enabled: true
+      # If true, require ecocore.rtp.end.
+      restricted: false
+      # Inner search radius in blocks.
+      min-radius: 1100
+      # Outer search radius in blocks.
+      max-radius: 3000
+editor:
+  # Prefix for the admin inventory title. Supports & formatting codes.
+  title: '&2EcoCore'
+  # Multiplier for shift-click edits of numeric settings, 1 to 100.
+  shift-step: 5

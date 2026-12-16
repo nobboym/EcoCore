@@ -1,0 +1,96 @@
+import java.security.MessageDigest
+
+plugins { id 'java' }
+
+group = 'me.nobboy'
+version = '1.1.0'
+java { toolchain.languageVersion.set(JavaLanguageVersion.of(21)) }
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+    maven { url = 'https://repo.extendedclip.com/releases/' }
+}
+
+def paper = file(findProperty('paperServer') ?: '../../../Paper-1.21.11')
+def local = file(findProperty('essentialsJar') ?: "$paper/plugins/EssentialsX-2.22.0.jar")
+def core = local.isFile() ? local : new File(gradle.gradleUserHomeDir, 'caches/ecocore/EssentialsX-2.22.0.jar')
+def digest = 'bda4685105977fca2e209820a9f0ad24275bd103390a03236f38e59bfdac58e6'
+def papi = fileTree(dir: findProperty('placeholderApiDir') ?: "$paper/setup/plugintest/tooling/api", include: 'PlaceholderAPI-*.jar')
+def lp = fileTree(dir: "$paper/plugins", include: 'LuckPerms-Bukkit-*.jar')
+
+def verifyCore = tasks.register('verifyCore') {
+    doLast {
+        if (!core.isFile()) {
+            if (gradle.startParameter.offline || project.hasProperty('essentialsJar')) {
+                throw new GradleException('Provide the EssentialsX 2.22.0 release with -PessentialsJar=<path>')
+            }
+            byte[] binary = new URI('https://github.com/EssentialsX/Essentials/releases/download/2.22.0/EssentialsX-2.22.0.jar').toURL().bytes
+            if (MessageDigest.getInstance('SHA-256').digest(binary).encodeHex().toString() != digest) {
+                throw new GradleException('Downloaded core checksum mismatch')
+            }
+            core.parentFile.mkdirs()
+            core.bytes = binary
+        }
+        if (MessageDigest.getInstance('SHA-256').digest(core.bytes).encodeHex().toString() != digest) {
+            throw new GradleException('Expected an unmodified EssentialsX 2.22.0 core')
+        }
+    }
+}
+
+dependencies {
+    compileOnly files(core)
+    if (file("$paper/libraries/io/papermc/paper/paper-api").isDirectory()) {
+        compileOnly fileTree(dir: "$paper/libraries", include: '**/*.jar')
+        compileOnly fileTree(dir: "$paper/plugins", include: 'VaultUnlocked-*.jar')
+    } else {
+        compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+    }
+    if (lp.files.size()==1) compileOnly lp
+    else compileOnly 'net.luckperms:api:5.4'
+    if (papi.files.size()==1) compileOnly papi
+    else compileOnly 'me.clip:placeholderapi:2.11.7'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    dependsOn verifyCore
+    options.encoding = 'UTF-8'
+    options.incremental = false
+    options.fork = true
+    options.forkOptions.executable = javaCompiler.get().executablePath.asFile.absolutePath
+    options.forkOptions.memoryMaximumSize = '300m'
+    options.compilerArgs.add('-proc:none')
+}
+
+processResources {
+    dependsOn verifyCore
+    exclude 'config.yml', 'messages.yml'
+    filteringCharset = 'UTF-8'
+    inputs.files('src/main/resources/config.yml', 'src/main/resources/messages.yml')
+    inputs.file(core)
+    doLast {
+        def config = file('src/main/resources/config.yml').getText('UTF-8').stripTrailing()
+        def messages = file('src/main/resources/messages.yml').readLines('UTF-8').collect { '  ' + it }.join('\n')
+        new File(destinationDir,'ecocore.yml').setText(config+'\nmessages:\n'+messages+'\n','UTF-8')
+        def labels = zipTree(core).matching { include 'messages.properties' }.singleFile.getText('UTF-8')
+        ['ecocore','rtp','payhistory','homehistory','homelimit','wallet','paystats','homelist','homeinfo','cooldowns','mystats','ecoplaceholders'].each {
+            labels += "\n${it}CommandDescription=EcoCore ${it}\n${it}CommandUsage=/${it}\n"
+        }
+        new File(destinationDir,'messages.properties').setText(labels,'UTF-8')
+    }
+}
+
+jar {
+    dependsOn verifyCore
+    archiveBaseName.set('EcoCore')
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    manifest {
+        attributes('paperweight-mappings-namespace':'mojang', 'Multi-Release':'true',
+                'Implementation-Title':'EcoCore', 'Implementation-Version':project.version)
+    }
+    from({zipTree(core)}) {
+        exclude 'META-INF/MANIFEST.MF', 'plugin.yml', 'messages.properties',
+                'com/earth2me/essentials/commands/Commandhome.class',
+                'com/earth2me/essentials/commands/Commandsethome.class'
+    }
+}

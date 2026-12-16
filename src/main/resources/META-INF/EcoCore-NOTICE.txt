@@ -1,0 +1,7 @@
+EcoCore 1.1.0 includes the EssentialsX 2.22.0 core, copyright the EssentialsX contributors.
+https://github.com/EssentialsX/Essentials/tree/100f575293afff1c2bc8e1468ce1cffc153319fc
+Distributed under the GNU GPL version 3. See EcoCore-COPYING.txt.
+The independent EcoCore modifications on 2026-12-14 include Commandhome, Commandsethome,
+plugin startup, commands, rank settings, travel, history, localization and integrations.
+Version 1.1.0 extends player commands, payment reports and the PlaceholderAPI expansion.
+Original upstream attribution and third-party license notices remain in the JAR.
